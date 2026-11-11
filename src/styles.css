@@ -18,8 +18,8 @@
   --font-sans: "Geist Sans", system-ui, sans-serif;
 
   --color-surface: #0a0a0a;
-  --color-text-primary: #f0f0f0;
-  --color-text-muted: #888888;
+  --color-foreground: #f0f0f0;
+  --color-muted: #888888;
 }
 
 * {
@@ -36,21 +36,25 @@ body {
   margin: 0;
   font-family: var(--font-pixel);
   background-color: var(--color-surface);
-  color: var(--color-text-primary);
+  color: var(--color-foreground);
 }
 
 @media (prefers-color-scheme: light) {
   :root:not(.dark) {
     --color-surface: #f0f0f0;
-    --color-text-primary: #0a0a0a;
-    --color-text-muted: #666666;
+    --color-foreground: #0a0a0a;
+    --color-muted: #666666;
   }
 }
 
 .light {
   --color-surface: #f0f0f0;
-  --color-text-primary: #0a0a0a;
-  --color-text-muted: #666666;
+  --color-foreground: #0a0a0a;
+  --color-muted: #666666;
+}
+
+.grain {
+  background-image: url("/grain.png");
 }
 
 @media (prefers-reduced-motion: no-preference) {
