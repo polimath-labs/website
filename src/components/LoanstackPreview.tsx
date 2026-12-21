@@ -7,7 +7,7 @@ export function LoanstackPreview(): React.JSX.Element {
       className="mt-[clamp(1.25rem,3.5vh,2rem)] rounded-lg border border-ls-border bg-ls-background p-5 text-sm text-ls-foreground shadow-xl shadow-black/50 max-sm:p-3.5 lg:flex lg:grow lg:flex-col"
     >
       <div className="flex items-center gap-3">
-        <strong className="text-xl font-bold tracking-tight">Uwase Jean</strong>
+        <strong className="text-xl font-bold tracking-tight">Daniel Reyes</strong>
         <span className="inline-flex h-5.5 items-center rounded-md bg-ls-success-fill px-2 text-xs font-medium text-ls-success-ink">
           Active
         </span>
