@@ -1,76 +1,63 @@
 import { createFileRoute } from '@tanstack/react-router'
 
+import { LoanstackPreview } from '#/components/loanstack-preview'
+
 export const Route = createFileRoute('/')({ component: Home })
 
 function Home() {
   return (
-    <div
-      className="relative min-h-dvh bg-surface text-foreground flex flex-col justify-between px-6 md:px-16 lg:px-24 overflow-x-hidden"
-    >
-      <div className="grain pointer-events-none fixed inset-0 z-50 opacity-[0.05]" aria-hidden="true" />
-      <a href="/" className="pt-12 flex items-center gap-3 no-underline text-inherit">
-        <img src="/logos/favicon/favicon.svg" alt="Polimath Labs" className="h-8 w-8" />
-        <span className="text-lg font-medium tracking-tight">Polimath Labs</span>
-      </a>
+    <div className="home">
+      <section className="home-intro">
+        <h1>
+          <a href="/" className="site-name home-name">
+            <img src="/logos/favicon/favicon.svg" alt="" width={512} height={512} className="home-logo" />
+            <span translate="no">Polimath Labs</span>
+          </a>
+        </h1>
 
-      <div className="flex flex-col md:flex-row md:items-start justify-between gap-16 py-16 w-full">
-        <main className="md:w-1/2">
-          <p className="text-lg md:text-xl leading-relaxed text-muted">
-            <span className="text-foreground font-medium">Polimath Labs</span> is
-            a team focused on building useful projects, and developing technical competence. </p>
-
-          <p className="mt-6 text-lg md:text-xl leading-relaxed text-muted">
-            We build and study how things underneath it work.
-            We care about software that works well, stays simple, and respects
-            the people using it.
+        <div>
+          <p className="site-lead">
+            We are a team focused on building useful projects, and developing technical competence.
           </p>
-
-          <p className="mt-6 text-lg md:text-xl leading-relaxed text-muted">
-            We work from Kigali with a small team and a long view. We take on
-            fewer things, take them seriously, and stick around to maintain
-            what we ship.
+          <p className="site-about">
+            We build cool things and study how they work. We care about software that works well,
+            stays simple, and respects the people using it.
           </p>
-        </main>
+          <p className="site-contact">
+            Reach out at{' '}
+            <a href="mailto:hello@polimath.dev" className="site-link">
+              hello@polimath.dev
+            </a>
+          </p>
+        </div>
+      </section>
 
-        <aside className="hidden md:flex flex-col gap-6 text-sm text-muted ml-auto">
-          <div>
-            <p className="text-foreground font-bold mb-1">Based in</p>
-            <p className="leading-relaxed">Kigali, Rwanda</p>
-          </div>
-          <div>
-            <p className="text-foreground font-bold mb-1">Projects</p>
-            <a
-              href="https://loanstack.org/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block leading-relaxed hover:text-foreground transition-colors duration-300"
-            >
+      <section className="home-projects" aria-label="Projects">
+        <a
+          href="https://loanstack.org/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="project-card loanstack-card"
+        >
+          <div className="loanstack-head">
+            <h2 translate="no" className="loanstack-title">
               Loanstack
-            </a>
-            <a
-              href="https://github.com/polimath-labs/redline"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block leading-relaxed hover:text-foreground transition-colors duration-300"
-            >
-              Redline
-            </a>
+            </h2>
+            <img src="/logos/loanstack.svg" alt="" width={52} height={52} className="loanstack-logo" />
           </div>
-          <div>
-            <p className="text-foreground font-bold mb-1">Contact</p>
-            <a
-              href="mailto:team@polimath.dev"
-              className="leading-relaxed hover:text-foreground transition-colors duration-300"
-            >
-              team@polimath.dev
-            </a>
-          </div>
-        </aside>
-      </div>
+          <p className="loanstack-line">Loan management for microfinance organizations in Rwanda.</p>
+          <LoanstackPreview />
+        </a>
 
-      <footer className="pb-10 text-sm text-muted">
-        &copy; 2026 Polimath Labs
-      </footer>
+        <a href="/redline" className="project-card redline-card">
+          <img src="/logos/redline.svg" alt="" width={40} height={40} className="redline-logo" />
+          <h2 translate="no" className="redline-title">
+            Redline
+          </h2>
+          <span className="redline-link">Read more</span>
+          <p className="redline-line">AI code review in your own CI, with your own models and keys.</p>
+        </a>
+      </section>
     </div>
   )
 }
