@@ -15,6 +15,7 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: 'stylesheet', href: appCss },
+      { rel: 'preload', href: '/fonts/GeistPixel-Square.woff2', as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
       { rel: 'icon', type: 'image/svg+xml', href: '/logos/favicon/favicon.svg' },
       { rel: 'apple-touch-icon', sizes: '180x180', href: '/logos/favicon/apple-touch-icon.png' },
       { rel: 'manifest', href: '/logos/favicon/site.webmanifest' },
