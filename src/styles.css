@@ -1,73 +1,150 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: "Geist Pixel";
-  src: url("/fonts/GeistPixel-Square.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Geist Sans";
-  src: url("/fonts/Geist-Variable.woff2") format("woff2");
+  font-family: "Inter";
+  src: url("./fonts/Inter-Variable-latin.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
 
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./fonts/JetBrainsMono-Variable-latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenMono";
+  src: url("./fonts/OpenMono-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+/* Fallbacks sized to match the web fonts, so text doesn't shift when they load.
+   Measured in Chromium: Inter is 106.07% of Arial's width at 16px, with 0.969 em ascent and 0.241 em descent.
+   OpenMono has Courier New's 0.6 em advance, with 0.97 em ascent and 0.29 em descent.
+   JetBrains Mono has the same 0.6 em advance, with 1.02 em ascent and 0.3 em descent. */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 106.07%;
+  ascent-override: 91.33%;
+  descent-override: 22.74%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "JetBrains Mono Fallback";
+  src: local("Courier New"), local("Liberation Mono");
+  size-adjust: 100%;
+  ascent-override: 102%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "OpenMono Fallback";
+  src: local("Courier New"), local("Liberation Mono");
+  size-adjust: 100%;
+  ascent-override: 97%;
+  descent-override: 29%;
+  line-gap-override: 0%;
+}
+
 @theme {
-  --font-pixel: "Geist Pixel", monospace;
-  --font-sans: "Geist Sans", system-ui, sans-serif;
+  --breakpoint-sm: 35rem;
+  --breakpoint-lg: 62.5rem;
+  --container-page: 150rem;
 
-  --color-surface: #0a0a0a;
-  --color-foreground: #f0f0f0;
-  --color-muted: #888888;
-}
+  /* Page padding: the same on every side, growing with the screen. */
+  --spacing-pad: clamp(1.5rem, min(4.5vw, 7vh), 5rem);
 
-* {
-  box-sizing: border-box;
-}
+  --font-sans: "Inter", "Inter Fallback", system-ui, sans-serif;
+  --font-name: "OpenMono", "OpenMono Fallback", monospace;
+  --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, monospace;
 
-html,
-body,
-#app {
-  min-height: 100%;
-}
+  /* Type that follows the screen. Each size carries its line height and tracking. */
+  --text-name: clamp(2.125rem, min(4.2vw, 7.5vh), 5rem);
+  --text-name--line-height: 1;
+  --text-name--letter-spacing: -0.04em;
+  --text-lead: clamp(1.625rem, min(2.7vw, 5vh), 3.25rem);
+  --text-lead--line-height: 1.12;
+  --text-lead--letter-spacing: -0.03em;
+  --text-about: clamp(1rem, min(1.2vw, 2.2vh), 1.375rem);
+  --text-about--line-height: 1.5;
+  --text-about--letter-spacing: -0.01em;
+  --text-contact: clamp(0.9375rem, 1.1vw, 1.1875rem);
+  --text-card-title: clamp(2rem, min(3.4vw, 6vh), 4rem);
+  --text-card-title--line-height: 1;
+  --text-card-title--letter-spacing: -0.045em;
+  --text-card-line: clamp(1.0625rem, 1.3vw, 1.5rem);
+  --text-card-line--line-height: 1.4;
+  --text-card-line--letter-spacing: -0.01em;
+  /* The Redline wordmark fills its column. */
+  --text-wordmark: min(21cqi, 11rem);
+  --text-wordmark--line-height: 0.9;
+  --text-wordmark--letter-spacing: -0.06em;
+  --text-redline-lead: clamp(1.5rem, min(2.4vw, 4.5vh), 2.625rem);
+  --text-redline-lead--line-height: 1.15;
+  --text-redline-lead--letter-spacing: -0.03em;
 
-body {
-  margin: 0;
-  font-family: var(--font-pixel);
-  background-color: var(--color-surface);
-  color: var(--color-foreground);
-}
-
-.grain {
-  background-image: url("/grain.png");
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  [data-animate] {
-    animation: enter-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-blink: blink 1.2s steps(1) infinite;
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
   }
 
-  main > [data-animate]:nth-child(1) { animation-delay: 0.12s; }
-  main > [data-animate]:nth-child(2) { animation-delay: 0.24s; }
-  main > [data-animate]:nth-child(3) { animation-delay: 0.36s; }
-  main > [data-animate]:nth-child(4) { animation-delay: 0.48s; }
-  footer[data-animate] { animation-delay: 0.6s; }
+  --color-surface: #000000;
+  --color-foreground: #ffffff;
+  --color-muted: #9a9a9a;
+  --color-card: #08080c;
+  --color-card-line: #23232c;
+  --color-card-text: #c9c9d3;
+  --color-loanstack: #3c21e9;
+  --color-redline: #d90036;
+  --color-redline-ink: #0a0a0a;
 
-  [data-animate-right] {
-    animation: enter-right 1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s backwards;
+  /* Loanstack dark tokens, from loan_stack/apps/web/app/globals.css */
+  --color-ls-background: #09090d;
+  --color-ls-surface-alt: #121218;
+  --color-ls-card: #18181f;
+  --color-ls-border: #25252d;
+  --color-ls-foreground: #f1f1f1;
+  --color-ls-muted: #a3a3a3;
+  --color-ls-faint: #858585;
+  --color-ls-success-ink: oklch(0.76 0.15 150);
+  --color-ls-success-fill: oklch(0.29 0.065 150);
+  --color-ls-warning-ink: oklch(0.76 0.14 75);
+
+  /* GitHub's dark pull request view, on neutral greys */
+  --color-gh-canvas: #0f0f10;
+  --color-gh-subtle: #161617;
+  --color-gh-line: #2a2a2c;
+  --color-gh-blue: #4493f8;
+  --color-gh-green: #3fb950;
+  --color-gh-red: #f85149;
+  --color-gh-keyword: #ff7b72;
+  --color-gh-function: #d2a8ff;
+  --color-gh-constant: #79c0ff;
+}
+
+@layer base {
+  /* The page colour sits on <html>, so it also shows when the page is scrolled past its ends. */
+  html {
+    @apply bg-surface scheme-dark;
   }
 
-  [data-animate-right]:nth-child(2) { animation-delay: 0.55s; }
-  [data-animate-right]:nth-child(3) { animation-delay: 0.7s; }
-}
+  body {
+    @apply font-sans font-features-['cv11','ss03'] text-foreground antialiased;
+  }
 
-@keyframes enter-up {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+  p {
+    @apply text-pretty;
+  }
 
-@keyframes enter-right {
-  from { opacity: 0; transform: translateX(30px); }
-  to { opacity: 1; transform: translateX(0); }
+  a {
+    @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground;
+  }
 }
