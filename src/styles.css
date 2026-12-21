@@ -8,6 +8,13 @@
 }
 
 @font-face {
+  font-family: "JetBrains Mono";
+  src: url("./fonts/JetBrainsMono-Variable-latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "OpenMono";
   src: url("./fonts/OpenMono-Medium.woff2") format("woff2");
   font-weight: 500;
@@ -16,13 +23,23 @@
 
 /* Fallbacks sized to match the web fonts, so text doesn't shift when they load.
    Measured in Chromium: Inter is 106.07% of Arial's width at 16px, with 0.969 em ascent and 0.241 em descent.
-   OpenMono has Courier New's 0.6 em advance, with 0.97 em ascent and 0.29 em descent. */
+   OpenMono has Courier New's 0.6 em advance, with 0.97 em ascent and 0.29 em descent.
+   JetBrains Mono has the same 0.6 em advance, with 1.02 em ascent and 0.3 em descent. */
 @font-face {
   font-family: "Inter Fallback";
   src: local("Arial"), local("Liberation Sans");
   size-adjust: 106.07%;
   ascent-override: 91.33%;
   descent-override: 22.74%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "JetBrains Mono Fallback";
+  src: local("Courier New"), local("Liberation Mono");
+  size-adjust: 100%;
+  ascent-override: 102%;
+  descent-override: 30%;
   line-gap-override: 0%;
 }
 
@@ -35,15 +52,49 @@
   line-gap-override: 0%;
 }
 
-/* Screens under 800px tall. */
-@custom-variant short (@media (max-height: 800px));
-
 @theme {
   --breakpoint-sm: 35rem;
   --breakpoint-lg: 62.5rem;
+  --container-page: 150rem;
+
+  /* Page padding: the same on every side, growing with the screen. */
+  --spacing-pad: clamp(1.5rem, min(4.5vw, 7vh), 5rem);
 
   --font-sans: "Inter", "Inter Fallback", system-ui, sans-serif;
   --font-name: "OpenMono", "OpenMono Fallback", monospace;
+  --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, monospace;
+
+  /* Type that follows the screen. Each size carries its line height and tracking. */
+  --text-name: clamp(2.125rem, min(4.2vw, 7.5vh), 5rem);
+  --text-name--line-height: 1;
+  --text-name--letter-spacing: -0.04em;
+  --text-lead: clamp(1.625rem, min(2.7vw, 5vh), 3.25rem);
+  --text-lead--line-height: 1.12;
+  --text-lead--letter-spacing: -0.03em;
+  --text-about: clamp(1rem, min(1.2vw, 2.2vh), 1.375rem);
+  --text-about--line-height: 1.5;
+  --text-about--letter-spacing: -0.01em;
+  --text-contact: clamp(0.9375rem, 1.1vw, 1.1875rem);
+  --text-card-title: clamp(2rem, min(3.4vw, 6vh), 4rem);
+  --text-card-title--line-height: 1;
+  --text-card-title--letter-spacing: -0.045em;
+  --text-card-line: clamp(1.0625rem, 1.3vw, 1.5rem);
+  --text-card-line--line-height: 1.4;
+  --text-card-line--letter-spacing: -0.01em;
+  /* The Redline wordmark fills its column. */
+  --text-wordmark: min(21cqi, 11rem);
+  --text-wordmark--line-height: 0.9;
+  --text-wordmark--letter-spacing: -0.06em;
+  --text-redline-lead: clamp(1.5rem, min(2.4vw, 4.5vh), 2.625rem);
+  --text-redline-lead--line-height: 1.15;
+  --text-redline-lead--letter-spacing: -0.03em;
+
+  --animate-blink: blink 1.2s steps(1) infinite;
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
 
   --color-surface: #000000;
   --color-foreground: #ffffff;
@@ -53,6 +104,7 @@
   --color-card-text: #c9c9d3;
   --color-loanstack: #3c21e9;
   --color-redline: #d90036;
+  --color-redline-ink: #0a0a0a;
 
   /* Loanstack dark tokens, from loan_stack/apps/web/app/globals.css */
   --color-ls-background: #09090d;
@@ -65,19 +117,27 @@
   --color-ls-success-ink: oklch(0.76 0.15 150);
   --color-ls-success-fill: oklch(0.29 0.065 150);
   --color-ls-warning-ink: oklch(0.76 0.14 75);
-}
 
-:root {
-  --pad: clamp(24px, min(4.5vw, 7vh), 80px);
+  /* GitHub's dark pull request view, on neutral greys */
+  --color-gh-canvas: #0f0f10;
+  --color-gh-subtle: #161617;
+  --color-gh-line: #2a2a2c;
+  --color-gh-blue: #4493f8;
+  --color-gh-green: #3fb950;
+  --color-gh-red: #f85149;
+  --color-gh-keyword: #ff7b72;
+  --color-gh-function: #d2a8ff;
+  --color-gh-constant: #79c0ff;
 }
 
 @layer base {
+  /* The page colour sits on <html>, so it also shows when the page is scrolled past its ends. */
   html {
-    @apply scheme-dark;
+    @apply bg-surface scheme-dark;
   }
 
   body {
-    @apply bg-surface font-sans font-features-['cv11','ss03'] text-foreground antialiased lg:grid lg:min-h-dvh;
+    @apply font-sans font-features-['cv11','ss03'] text-foreground antialiased;
   }
 
   p {
@@ -86,200 +146,5 @@
 
   a {
     @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground;
-  }
-}
-
-@layer components {
-  /* Shared site type */
-  .site-name {
-    @apply font-name text-[clamp(34px,min(4.2vw,7.5vh),80px)] leading-none font-medium tracking-[-0.04em] whitespace-nowrap;
-  }
-
-  .site-lead {
-    @apply text-[clamp(26px,min(2.7vw,5vh),52px)] leading-[1.12] font-medium tracking-[-0.03em];
-  }
-
-  .site-about {
-    @apply mt-5 text-[clamp(16px,min(1.2vw,2.2vh),22px)] leading-normal tracking-[-0.01em] text-muted;
-  }
-
-  .site-contact {
-    @apply mt-8 text-[clamp(15px,1.1vw,19px)] text-muted;
-  }
-
-  .site-link {
-    @apply border-b border-foreground/25 pb-0.5 text-foreground hover:border-foreground;
-  }
-
-  /* Home layout */
-  .home {
-    @apply grid gap-14 px-(--pad) pt-[max(var(--pad),64px)] pb-(--pad);
-    @apply lg:m-auto lg:w-full lg:max-w-[2200px] lg:grid-cols-[5fr_7fr] lg:gap-[clamp(48px,5vw,96px)] lg:p-(--pad);
-  }
-
-  /* The intro stays in view while the cards scroll. */
-  .home-intro {
-    @apply flex flex-col justify-between gap-16;
-    @apply lg:sticky lg:top-(--pad) lg:max-h-[calc(100dvh-2*var(--pad))];
-  }
-
-  .home-name {
-    @apply flex items-center gap-[0.5em];
-  }
-
-  .home-logo {
-    @apply size-[0.8em] lg:hidden;
-  }
-
-  .home-projects {
-    @apply grid content-start gap-3;
-  }
-
-  /* Project cards. Grain sits inside the card, under its content. */
-  .project-card {
-    @apply relative overflow-hidden rounded-lg border border-card-line bg-card transition-colors duration-200 motion-reduce:transition-none;
-    @apply before:pointer-events-none before:absolute before:inset-0 before:bg-[url('/grain.png')] before:opacity-[0.07] before:content-[''];
-  }
-
-  .project-card > * {
-    @apply relative;
-  }
-
-  /* Loanstack card */
-  .loanstack-card {
-    @apply block bg-radial-[70%_60%_at_100%_0%] from-loanstack/30 to-transparent to-70% p-7;
-    @apply hover:border-loanstack/70 max-sm:p-5 lg:p-[clamp(24px,4vh,40px)];
-  }
-
-  .loanstack-head {
-    @apply flex items-start justify-between gap-6;
-  }
-
-  .loanstack-title {
-    @apply text-[clamp(32px,min(3.4vw,6vh),64px)] leading-none font-semibold tracking-[-0.045em];
-  }
-
-  .loanstack-logo {
-    @apply size-13 rounded-xl;
-  }
-
-  .loanstack-line {
-    @apply mt-3.5 text-[clamp(17px,1.3vw,24px)] leading-[1.4] tracking-[-0.01em] text-card-text;
-  }
-
-  /* Loanstack's loan screen, as the app renders it: a complete window inside the card. */
-  .loanstack-preview {
-    @apply mt-[clamp(20px,3.5vh,32px)] rounded-lg border border-ls-border bg-ls-background p-5 text-[13px] text-ls-foreground max-sm:p-3.5;
-    @apply shadow-xl shadow-black/50;
-  }
-
-  .loanstack-client {
-    @apply flex items-center gap-3;
-  }
-
-  .loanstack-client-name {
-    @apply text-xl font-bold tracking-[-0.025em];
-  }
-
-  .loanstack-badge {
-    @apply inline-flex h-[22px] items-center rounded-md bg-ls-success-fill px-2 text-xs font-medium text-ls-success-ink;
-  }
-
-  .loanstack-meta {
-    @apply mt-1 text-ls-muted max-sm:text-xs;
-  }
-
-  .loanstack-stats {
-    @apply mt-4 grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-ls-border bg-ls-border max-sm:grid-cols-2;
-  }
-
-  .loanstack-stat {
-    @apply grid gap-3 bg-ls-card px-4 py-3 max-sm:gap-2 max-sm:px-3 max-sm:py-2.5;
-  }
-
-  .loanstack-stat-label {
-    @apply text-xs leading-4 font-medium text-ls-muted;
-  }
-
-  .loanstack-stat-value {
-    @apply text-xl leading-[26px] font-semibold tracking-[-0.025em] whitespace-nowrap tabular-nums max-sm:text-[15px] max-sm:leading-5;
-  }
-
-  .loanstack-stat-unit {
-    @apply ml-1 text-[11px] font-medium tracking-normal text-ls-faint max-sm:ml-0.5 max-sm:text-[10px];
-  }
-
-  .loanstack-schedule {
-    @apply mt-4 overflow-hidden rounded-lg border border-ls-border;
-  }
-
-  .loanstack-schedule table {
-    @apply w-full border-collapse tabular-nums;
-  }
-
-  .loanstack-schedule th {
-    @apply border-b border-ls-border bg-ls-surface-alt px-3 py-2 text-left text-xs font-medium whitespace-nowrap text-ls-muted max-sm:px-2.5;
-  }
-
-  .loanstack-schedule td {
-    @apply px-3 py-[9px] whitespace-nowrap text-ls-muted max-sm:px-2.5 max-sm:py-2;
-  }
-
-  .loanstack-schedule tbody tr {
-    @apply border-b border-ls-border last:border-0;
-  }
-
-  /* Short screens drop the last row so the page still fits. */
-  .loanstack-schedule tbody tr:last-child {
-    @apply lg:short:hidden;
-  }
-
-  .loanstack-schedule td.loanstack-amount {
-    @apply font-bold text-ls-foreground;
-  }
-
-  .loanstack-schedule td.loanstack-interest {
-    @apply font-medium text-ls-warning-ink;
-  }
-
-  .loanstack-schedule td.loanstack-paid {
-    @apply text-ls-success-ink;
-  }
-
-  /* Columns and stats that phones leave out. */
-  .loanstack-optional {
-    @apply max-sm:hidden;
-  }
-
-  /* Redline card: quieter, no preview */
-  .redline-card {
-    @apply grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-1 px-7 py-[22px];
-    @apply bg-radial-[50%_140%_at_100%_0%] from-redline/16 to-transparent to-70%;
-    @apply hover:border-redline/60 lg:grid-cols-[auto_1fr_auto];
-  }
-
-  .redline-logo {
-    @apply row-span-2 size-10 self-start;
-  }
-
-  .redline-title {
-    @apply text-[26px] leading-[1.1] font-semibold tracking-[-0.035em];
-  }
-
-  .redline-link {
-    @apply text-sm text-muted max-lg:hidden;
-  }
-
-  .redline-card:hover .redline-link {
-    @apply text-foreground;
-  }
-
-  .redline-line {
-    @apply col-start-2 text-base leading-[1.45] text-muted lg:col-end-4;
-  }
-
-  /* /redline placeholder */
-  .stub {
-    @apply grid content-center gap-10 p-(--pad) lg:m-auto lg:w-full lg:max-w-[2200px];
   }
 }
